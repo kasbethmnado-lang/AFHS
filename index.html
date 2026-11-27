@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFHS CPU Scheduler</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header>
+        <h1>AFHS CPU Scheduler</h1>
+        <p>Adaptive Fair Hybrid Scheduling Simulator</p>
+    </header>
+
+    <main class="container">
+
+        <section class="panel">
+            <h2>Add Process</h2>
+
+            <form id="processForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="arrival">Arrival Time</label>
+                        <input type="number" id="arrival"
+                               min="0" value="0" required>
+                    </div>
+
+                    <div>
+                        <label for="burst">Burst Time</label>
+                        <input type="number" id="burst"
+                               min="1" value="5" required>
+                    </div>
+
+                    <div>
+                        <label for="priority">Base Priority</label>
+                        <input type="number" id="priority"
+                               min="1" max="10" value="5" required>
+                    </div>
+                </div>
+
+                <button type="submit">Add Process</button>
+            </form>
+
+            <button id="loadExample" class="secondary">
+                Load Example
+            </button>
+
+            <button id="runScheduler">
+                Run AFHS
+            </button>
+
+            <button id="reset" class="danger">
+                Reset
+            </button>
+        </section>
+
+        <section class="panel">
+            <h2>Processes</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="processTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Gantt Chart</h2>
+            <div id="ganttChart" class="gantt"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Performance Metrics</h2>
+
+            <div class="metrics" id="metrics">
+                <div class="metric">
+                    <span>Average Waiting</span>
+                    <strong id="avgWaiting">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Average Turnaround</span>
+                    <strong id="avgTurnaround">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Average Response</span>
+                    <strong id="avgResponse">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Context Switches</span>
+                    <strong id="contextSwitches">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>CPU Utilization</span>
+                    <strong id="cpuUtilization">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Throughput</span>
+                    <strong id="throughput">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Execution Results</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Start</th>
+                            <th>Finish</th>
+                            <th>Waiting</th>
+                            <th>Turnaround</th>
+                            <th>Response</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
